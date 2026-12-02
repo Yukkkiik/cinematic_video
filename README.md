@@ -1,54 +1,58 @@
-# Remotion video
+# Cinematic Code Motion Video
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+Cinematic motion-graphics video of a futuristic code editor (dark atmosphere, syntax highlighting, typewriter, extreme close-up 3D camera, depth of field, subtle neon bloom). Built with Remotion and produced with Claude Code.
 
-Welcome to your Remotion project!
+Visual source of truth: `references/references.mp4` (local only, git-ignored).
 
-## Commands
+## Stack
+Remotion 4.0.548 · React 19 · TypeScript · CSS 3D · npm. Details: [docs/TECH_STACK.md](docs/TECH_STACK.md).
 
-**Install Dependencies**
-
+## Install
+Requires Node `^20.19.0 || ^22.13.0 || >=24`.
 ```console
-npm i --loglevel=error
+npm i
 ```
+Put the reference video at `references/references.mp4`.
 
-**Start Preview**
-
+## Remotion Studio
 ```console
 npm run dev
 ```
 
-**Render video**
-
+## Render
 ```console
-npx remotion render
+npx remotion still <CompositionId> out/frame.png --frame=30   # single frame
+npx remotion render <CompositionId> out/<CompositionId>.mp4    # full video
+npx remotion compositions                                      # list ids
 ```
+Then validate with the `render-quality-check` skill.
 
-**Upgrade Remotion**
+## Working with Claude Code
+Open Claude Code in this folder. `CLAUDE.md` loads automatically.
 
-```console
-npx remotion upgrade
-```
+Typical flow:
+1. "Use the reference-analyst agent to analyze the reference video."
+2. "Use the motion-design-director agent to write the motion design guideline."
+3. "Use the remotion-engineer agent to build scene 1."
+4. "Use the visual-qa-engineer agent to check scene 1."
+
+### Skills (`.agents/skills/`, exposed via `.claude/skills` symlink)
+| Skill | Source | Purpose |
+|---|---|---|
+| remotion-best-practices | Remotion official | Router to all Remotion knowledge |
+| remotion-markup | Remotion official | Animation, timing, 3D, effects |
+| remotion-render / remotion-studio / remotion-docs | Remotion official | Render, preview, docs lookup |
+| remotion-create / remotion-interactivity / remotion-upgrade | Remotion official | New compositions, Studio-editable markup, upgrades |
+| cinematic-style-guide | Project | Visual identity + anti-generic rules |
+| reference-analysis | Project | Reference video breakdown procedure |
+| render-quality-check | Project | QA checklist and export validation |
+
+### Agents (`.claude/agents/`)
+reference-analyst, motion-design-director, remotion-engineer, visual-qa-engineer. See [docs/AGENT_ARCHITECTURE.md](docs/AGENT_ARCHITECTURE.md).
+
+### Guardrails (`.claude/settings.json`)
+- PostToolUse hook: after editing a `.ts`/`.tsx` file, runs Prettier on it and `tsc --noEmit`; type errors are fed back to Claude. No rendering.
+- Deny rules: editing `references/**`, `rm -rf`, `git push --force`, `git reset --hard`, `git clean`.
 
 ## Docs
-
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
-
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+`docs/`: ENVIRONMENT_AUDIT, SKILL_EVALUATION, AGENT_ARCHITECTURE, REFERENCE_ANALYSIS, MOTION_DESIGN_GUIDELINE, VISUAL_QA_GUIDELINE, TECH_STACK, SETUP_REPORT.

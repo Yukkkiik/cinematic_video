@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(references/**)",
+      "Bash(rm -rf *)",
+      "Bash(git push --force *)",
+      "Bash(git reset --hard *)",
+      "Bash(git clean *)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check-ts.sh",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}
